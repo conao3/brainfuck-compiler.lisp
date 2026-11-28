@@ -1,8 +1,8 @@
 #+author: conao3
 #+date: <2018-10-25 Thu>
 
-#+html: <p align="center"><img src="docs/assets/banner.png" alt="LBC: Brain*ck LLVM-IR frontend" width="880"></p>
-#+html: <p align="center"><strong>Brain*ck LLVM-IR frontend</strong></p>
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="LBC: A Brainfuck to LLVM IR compiler written in Common Lisp" width="880"></p>
+#+html: <p align="center"><strong>A Brainfuck to LLVM IR compiler written in Common Lisp</strong></p>
 #+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/brainfuck-compiler.lisp" alt="License"></a> <a href="https://github.com/conao3/brainfuck-compiler.lisp/stargazers"><img src="https://img.shields.io/github/stars/conao3/brainfuck-compiler.lisp?style=flat" alt="GitHub stars"></a></p>
 #+html: <p align="center"><a href="#description">Description</a> | <a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
 #+html: <h1>LBC</h1>
