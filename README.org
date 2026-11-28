@@ -1,12 +1,11 @@
 #+author: conao3
 #+date: <2018-10-25 Thu>
 
-[[https://github.com/conao3/brainfuck-compiler.lisp][https://raw.githubusercontent.com/conao3/files/master/blob/headers/png/brainfuck-compiler.lisp.png]]
-[[https://github.com/conao3/brainfuck-compiler.lisp/blob/master/LICENSE][https://img.shields.io/github/license/conao3/brainfuck-compiler.lisp.svg?style=flat-square]]
-[[https://github.com/conao3/brainfuck-compiler.lisp/releases][https://img.shields.io/github/tag/conao3/brainfuck-compiler.lisp.svg?style=flat-square]]
-[[https://www.patreon.com/conao3][https://img.shields.io/badge/patreon-become%20a%20patron-orange.svg?logo=patreon&style=flat-square]]
-[[https://twitter.com/conao_3][https://img.shields.io/badge/twitter-@conao__3-blue.svg?logo=twitter&style=flat-square]]
-[[https://conao3-support.slack.com/join/shared_invite/enQtNjUzMDMxODcyMjE1LTA4ZGRmOWYwZWE3NmE5NTkyZjk3M2JhYzU2ZmRkMzdiMDdlYTQ0ODMyM2ExOGY0OTkzMzZiMTNmZjJjY2I5NTM#/shared-invite/email][https://img.shields.io/badge/chat-on_slack-blue.svg?logo=slack&style=flat-square]]
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="LBC: Brain*ck LLVM-IR frontend" width="880"></p>
+#+html: <p align="center"><strong>Brain*ck LLVM-IR frontend</strong></p>
+#+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/brainfuck-compiler.lisp" alt="License"></a> <a href="https://github.com/conao3/brainfuck-compiler.lisp/stargazers"><img src="https://img.shields.io/github/stars/conao3/brainfuck-compiler.lisp?style=flat" alt="GitHub stars"></a></p>
+#+html: <p align="center"><a href="#description">Description</a> | <a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+#+html: <h1>LBC</h1>
 
 * Table of Contents
 - [[#description][Description]]
@@ -70,6 +69,10 @@ LBC parses Brainfuck instructions and emits corresponding LLVM IR. The compiler:
 
 * Contributing
 Contributions are welcome. Feel free to open issues for bug reports or feature requests, and submit pull requests for improvements.
+
+- Support the author on [[https://www.patreon.com/conao3][Patreon]].
+- Chat with the community on [[https://conao3-support.slack.com/join/shared_invite/enQtNjUzMDMxODcyMjE1LTA4ZGRmOWYwZWE3NmE5NTkyZjk3M2JhYzU2ZmRkMzdiMDdlYTQ0ODMyM2ExOGY0OTkzMzZiMTNmZjJjY2I5NTM#/shared-invite/email][Slack]].
+- Follow [[https://twitter.com/conao_3][@conao_3]] on Twitter.
 
 * License
 MIT License
