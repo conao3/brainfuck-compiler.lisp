@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install SBCL and LLVM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sbcl llvm clang
+      - name: Run Common Lisp tests
+        run: |
+          CL_SOURCE_REGISTRY="$PWD//:" sbcl --noinform --no-userinit --no-sysinit --non-interactive \
+            --eval '(require :asdf)' --eval '(asdf:test-system "lbc")'
+      - name: Run CLI and LLVM integration tests
+        run: |
+          sh -n tests/cli.sh
+          sh tests/cli.sh
+      - name: Build and run a native executable
+        run: |
+          tmp="$(mktemp -d)"
+          trap 'rm -rf -- "$tmp"' EXIT
+          ./src/lbc.ros tests/01_a.bf > "$tmp/sample.ll"
+          llc -relocation-model=pic -filetype=obj "$tmp/sample.ll" -o "$tmp/sample.o"
+          clang "$tmp/sample.o" -o "$tmp/sample"
+          "$tmp/sample" > "$tmp/actual"
+          printf 'A' > "$tmp/expected"
+          cmp "$tmp/expected" "$tmp/actual"
