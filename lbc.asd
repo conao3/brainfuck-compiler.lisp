@@ -1,17 +1,7 @@
-#|
-  This file is a part of lbc project.
-|#
-
 (defsystem "lbc"
   :version "0.1.0"
   :author "conao"
-  :license "MIT"
-  :depends-on ()
-  :components ((:module "src"
-                :components
-                ((:file "lbc"))))
-  :description "lisp brainf*ck compiler"
-  :long-description
-  #.(read-file-string
-     (subpathname *load-pathname* "readme.org"))
+  :license "Apache-2.0"
+  :description "Brainfuck to LLVM IR compiler"
+  :components ((:module "src" :components ((:file "lbc"))))
   :in-order-to ((test-op (test-op "lbc-test"))))

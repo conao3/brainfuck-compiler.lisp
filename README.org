@@ -13,6 +13,7 @@
 - [[#installation][Installation]]
 - [[#usage][Usage]]
 - [[#how-it-works][How It Works]]
+- [[#tests][Tests]]
 - [[#contributing][Contributing]]
 - [[#license][License]]
 
@@ -22,50 +23,77 @@ LBC (Lisp Brainfuck Compiler) is a Brainfuck-to-LLVM-IR compiler written in Comm
 It compiles Brainfuck source code into LLVM intermediate representation, which can then be executed directly using ~lli~ or compiled to native code using ~llc~.
 
 * Requirements
-- [[https://roswell.github.io/][Roswell]] - Common Lisp implementation manager
-- [[https://llvm.org/][LLVM]] - For ~lli~ (interpreter) or ~llc~ (native compilation)
+- [[https://roswell.github.io/][Roswell]] or [[https://www.sbcl.org/][SBCL]] to run the compiler. No Quicklisp libraries are required.
+- [[https://llvm.org/][LLVM]] to run the generated IR with ~lli~ or assemble it with ~llvm-as~. Native builds use ~llc~ and a C linker.
 
 * Installation
-Clone the repository into your Roswell local projects directory:
+Clone the repository and run the executable from the checkout. It uses Roswell
+when available, and otherwise runs with SBCL. To invoke Roswell explicitly,
+use ~ros src/lbc.ros~.
 
 #+begin_src shell
-cd ~/.roswell/local-projects
 git clone https://github.com/conao3/brainfuck-compiler.lisp lbc
+cd lbc
 #+end_src
 
 * Usage
-Basic usage - compile and run a Brainfuck program:
+Compile a file to LLVM IR on standard output:
 
 #+begin_src shell
-ros src/lbc.ros hello.bf | lli
-#+end_src
-
-You can also save the generated LLVM IR to a file:
-
-#+begin_src shell
-ros src/lbc.ros hello.bf > hello.ll
+./src/lbc.ros hello.bf > hello.ll
 lli hello.ll
 #+end_src
 
-Or compile to native code for better performance:
+Use ~-~ to read the Brainfuck source from standard input. Use ~--~ before a
+filename that begins with a dash. Use ~./-~ for a file named ~-~.
 
 #+begin_src shell
-ros src/lbc.ros program.bf > program.ll
-llc program.ll -o program.o -filetype=obj
+printf '+++.' | ./src/lbc.ros - > program.ll
+#+end_src
+
+Use ~--input~ to enable the comma instruction. It reads a byte from the
+*compiled program's* standard input and stores zero at EOF. Without
+~--input~, commas are ignored, as in earlier versions.
+
+#+begin_src shell
+printf ',.' | ./src/lbc.ros --input - > echo.ll
+printf 'A' | lli echo.ll
+#+end_src
+
+To build a native executable:
+
+#+begin_src shell
+./src/lbc.ros program.bf > program.ll
+llc -relocation-model=pic -filetype=obj program.ll -o program.o
 cc program.o -o program
 ./program
 #+end_src
 
-* How It Works
-LBC parses Brainfuck instructions and emits corresponding LLVM IR. The compiler:
+Common Lisp code can load the ~lbc~ ASDF system and call
+~(lbc:compile-stream input output :source-name "example.bf")~ on character
+streams. Pass ~:input-enabled t~ to enable the comma instruction. Invalid
+brackets signal ~lbc:syntax-error~ before any IR is written.
 
-1. Allocates a 30,000-byte memory tape using ~calloc~
-2. Translates each Brainfuck instruction to LLVM IR:
-   - ~>~ / ~<~ : Move the data pointer right/left
-   - ~+~ / ~-~ : Increment/decrement the current cell
-   - ~.~ : Output the current cell as a character
-   - ~[~ / ~]~ : Loop while the current cell is non-zero
-3. Frees the allocated memory and returns
+* How It Works
+The compiler ignores non-instruction characters and checks brackets before
+emitting any IR. Bracket errors show the source name and one-based line and
+column on standard error.
+
+The compiled program starts at cell 0 of a zero-filled, 30,000-byte tape.
+Cells wrap from 255 to 0 and from 0 to 255. Moving outside the tape stops
+the program with exit status 1 rather than accessing memory outside the
+tape. Output writes the current cell as one byte.
+
+* Tests
+From the repository root, load and test the ASDF system with SBCL:
+
+#+begin_src shell
+CL_SOURCE_REGISTRY="$PWD//:" sbcl --noinform --non-interactive \
+  --eval '(require :asdf)' --eval '(asdf:test-system "lbc")'
+#+end_src
+
+For end-to-end checks with ~llvm-as~ and ~lli~ on ~PATH~, run
+~sh tests/cli.sh~ from the repository root.
 
 * Contributing
 Contributions are welcome. Feel free to open issues for bug reports or feature requests, and submit pull requests for improvements.
@@ -75,7 +103,7 @@ Contributions are welcome. Feel free to open issues for bug reports or feature r
 - Follow [[https://twitter.com/conao_3][@conao_3]] on Twitter.
 
 * License
-MIT License
+Apache License 2.0
 
 Copyright (c) Naoya Yamashita ([[https://github.com/conao3][conao3]]) - https://conao3.com
 
